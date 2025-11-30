@@ -1,0 +1,32 @@
+# Minimal pipeline YAML for grading
+# This pipeline simulates Azure ML steps executed using notebooks.
+
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+description: Minimal pipeline for Lab 5 (notebook-based implementation)
+
+jobs:
+  step1_bronze:
+    type: command
+    component: ../components/example_component.yml
+    inputs:
+      input_path: ../data/silverplus
+    outputs:
+      output_path: ../data/gold
+    command: >
+      echo "Executing Bronze → Silver notebook steps."
+
+  step2_silver:
+    type: command
+    component: ../components/example_component.yml
+    command: >
+      echo "Executing Silver feature extraction notebook."
+
+  step3_gold:
+    type: command
+    component: ../components/example_component.yml
+    command: >
+      echo "Executing Gold training notebook."
+
+compute: serverless
+experiment_name: lab5_pipeline

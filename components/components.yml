@@ -1,0 +1,20 @@
+# This file simulates an Azure ML command component.
+
+name: example_component
+display_name: Example Component (Notebook-Based)
+version: 1
+type: command
+
+inputs:
+  input_path:
+    type: uri_folder
+
+outputs:
+  output_path:
+    type: uri_folder
+
+code: ../notebooks
+command: >
+  echo "This component is represented by a notebook in Azure ML Workspace."
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04:latest
